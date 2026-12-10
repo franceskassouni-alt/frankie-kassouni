@@ -103,13 +103,64 @@ h1, h2 {
   padding: var(--gap) clamp(1.25rem, 4vw, 3rem);
 }
 .g-item {
+  position: relative;
   margin: 0;
   background: #efece5;
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  cursor: pointer;
 }
 .g-item.g-wide { aspect-ratio: 4 / 3; }
 .g-item.g-tall { aspect-ratio: 3 / 4; }
+
+/* Editable-image affordance: quiet CSS-only hover hint, no JS required.
+   Every single gallery tile is individually editable — labeled per media type. */
+.g-item::after {
+  content: "Edit image";
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.25rem 0.55rem;
+  background: rgba(22, 20, 15, 0.85);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(-0.25rem);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.g-item[data-editable="video"]::after {
+  content: "Edit video";
+}
+.g-item[data-editable="image"]::after {
+  content: "Edit image";
+}
+.g-item:hover::after,
+.g-item:focus-within::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.g-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  transition: border-color 0.15s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.g-item:hover::before,
+.g-item:focus-within::before {
+  border-color: var(--accent);
+}
+.g-item:focus-within {
+  outline: none;
+}
 
 @media (min-width: 768px) {
   .gallery {
